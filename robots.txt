@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://whistlewire.vercel.app/sitemap.xml
