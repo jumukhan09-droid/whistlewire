@@ -1,0 +1,38 @@
+name: Sync live site
+"on":
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Extract site zip over repository root
+        shell: bash
+        run: |
+          set -euo pipefail
+          test -f whistlewire-site.zip
+          rm -rf /tmp/whistlewire-site
+          mkdir -p /tmp/whistlewire-site
+          unzip -o whistlewire-site.zip -d /tmp/whistlewire-site
+          SRC=/tmp/whistlewire-site
+          if [ ! -f "$SRC/index.html" ]; then
+            FOUND="$(find "$SRC" -maxdepth 3 -name index.html -print -quit)"
+            test -n "$FOUND"
+            SRC="$(dirname "$FOUND")"
+          fi
+          echo "Extracted source: $SRC"
+          find "$SRC" -type f | sort
+          test -f "$SRC/about.html"
+          test -f "$SRC/privacy.html"
+          test -d "$SRC/images"
+          rsync -a --delete --exclude '.git/' --exclude '.github/' --exclude 'whistlewire-site.zip' --exclude '__MACOSX/' --exclude '.DS_Store' "$SRC"/ ./
+          rm -f whistlewire-site.zip
+          rm -f .github/workflows/sync-live-site.yml
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          git status --short
+          git commit -m "Sync live site: webp images, clean URLs, company pages, privacy ads clause"
+          git push
