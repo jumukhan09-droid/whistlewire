@@ -1,17 +1,21 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-<url><loc>https://whistlewire.vercel.app/</loc></url>
-<url><loc>https://whistlewire.vercel.app/articles/n1.html</loc></url>
-<url><loc>https://whistlewire.vercel.app/articles/n11.html</loc></url>
-<url><loc>https://whistlewire.vercel.app/articles/n12.html</loc></url>
-<url><loc>https://whistlewire.vercel.app/articles/n13.html</loc></url>
-<url><loc>https://whistlewire.vercel.app/articles/n2.html</loc></url>
-<url><loc>https://whistlewire.vercel.app/articles/n3.html</loc></url>
-<url><loc>https://whistlewire.vercel.app/articles/n4.html</loc></url>
-<url><loc>https://whistlewire.vercel.app/articles/n5.html</loc></url>
-<url><loc>https://whistlewire.vercel.app/articles/n6.html</loc></url>
-<url><loc>https://whistlewire.vercel.app/articles/n7.html</loc></url>
-<url><loc>https://whistlewire.vercel.app/articles/n8.html</loc></url>
-<url><loc>https://whistlewire.vercel.app/articles/n9.html</loc></url>
-<url><loc>https://whistlewire.vercel.app/articles/n10.html</loc></url>
+<url><loc>https://whistlewire.vercel.app/</loc><lastmod>2026-12-15</lastmod></url>
+<url><loc>https://whistlewire.vercel.app/articles/n1</loc><lastmod>2026-12-15</lastmod></url>
+<url><loc>https://whistlewire.vercel.app/articles/n11</loc><lastmod>2026-12-13</lastmod></url>
+<url><loc>https://whistlewire.vercel.app/articles/n12</loc><lastmod>2026-12-13</lastmod></url>
+<url><loc>https://whistlewire.vercel.app/articles/n13</loc><lastmod>2026-12-12</lastmod></url>
+<url><loc>https://whistlewire.vercel.app/articles/n2</loc><lastmod>2026-12-15</lastmod></url>
+<url><loc>https://whistlewire.vercel.app/articles/n3</loc><lastmod>2026-12-15</lastmod></url>
+<url><loc>https://whistlewire.vercel.app/articles/n4</loc><lastmod>2026-12-15</lastmod></url>
+<url><loc>https://whistlewire.vercel.app/articles/n5</loc><lastmod>2026-12-15</lastmod></url>
+<url><loc>https://whistlewire.vercel.app/articles/n6</loc><lastmod>2026-12-15</lastmod></url>
+<url><loc>https://whistlewire.vercel.app/articles/n7</loc><lastmod>2026-12-15</lastmod></url>
+<url><loc>https://whistlewire.vercel.app/articles/n8</loc><lastmod>2026-12-15</lastmod></url>
+<url><loc>https://whistlewire.vercel.app/articles/n9</loc><lastmod>2026-12-15</lastmod></url>
+<url><loc>https://whistlewire.vercel.app/articles/n10</loc><lastmod>2026-12-15</lastmod></url>
+<url><loc>https://whistlewire.vercel.app/about</loc><lastmod>2026-12-15</lastmod></url>
+<url><loc>https://whistlewire.vercel.app/contact</loc><lastmod>2026-12-15</lastmod></url>
+<url><loc>https://whistlewire.vercel.app/privacy</loc><lastmod>2026-12-15</lastmod></url>
+<url><loc>https://whistlewire.vercel.app/terms</loc><lastmod>2026-12-15</lastmod></url>
 </urlset>
