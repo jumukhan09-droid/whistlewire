@@ -1,0 +1,45 @@
+name: temp-sync-site
+on:
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Extract site snapshot over repo root and commit
+        run: |
+          set -euo pipefail
+          ls -lh whistlewire-site.zip
+          unzip -l whistlewire-site.zip | head -n 120
+          rm -rf /tmp/site
+          mkdir -p /tmp/site
+          unzip -q -o whistlewire-site.zip -d /tmp/site
+          if [ -f /tmp/site/index.html ]; then
+            SRC=/tmp/site
+          else
+            SRC=$(dirname "$(find /tmp/site -maxdepth 3 -name index.html | head -n 1)")
+          fi
+          echo "Source directory: $SRC"
+          ls -la "$SRC"
+          test -f "$SRC/index.html"
+          test -f "$SRC/articles/n1.html"
+          test -f "$SRC/sitemap.xml"
+          ls "$SRC/articles" | tail -n 50
+          grep -i -m 3 "Hull" "$SRC/articles/n1.html" || true
+          grep -i -m 3 "Tottenham" "$SRC/articles/n1.html" || true
+          grep -i -m 3 "Why it matters" "$SRC/articles/n1.html" || true
+          rm -rf "$SRC/.git" "$SRC/__MACOSX"
+          cp -a "$SRC"/. ./
+          rm -f whistlewire-site.zip .github/workflows/temp-sync-site.yml
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          git status --short
+          if git diff --cached --quiet; then
+            echo "No changes to commit"
+            exit 1
+          fi
+          git commit -m "Sync live site snapshot 2026-12-18"
+          git push
